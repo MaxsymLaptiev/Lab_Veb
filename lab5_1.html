@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Розгляд застосування властивості display</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            color: #000;
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 14px;
+            margin-bottom: 8px;
+            font-weight: normal;
+        }
+
+        .menu-bar {
+            background-color: #333;
+            margin-bottom: 25px;
+        }
+
+        ul.menu-block {
+            list-style-type: none;
+            margin: 0;
+            
+        }
+
+        ul.menu-block li {
+            display: inline;
+            padding: 10px;
+        }
+
+        ul.menu-block li a {
+            display: inline;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 20px;
+            padding: 14px;
+            transition: background-color 0.2s ease;
+        }
+
+        ul.menu-block li:hover {
+            background-color: #111;
+        }
+
+        ul.menu-inline {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        line-height: 48px;
+        }
+
+        ul.menu-inline li {
+            display: inline;
+            padding: 10px;
+        }
+
+        ul.menu-inline li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 20px;
+            padding: 14px;
+        }
+
+        ul.menu-inline li:hover {
+            background-color: #111;
+        }
+
+        ul.menu-inline-block {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        ul.menu-inline-block li {
+            display: inline-block;
+            padding: 10px;
+        }
+
+        ul.menu-inline-block li a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 20px;
+            padding: 14px;
+        }
+
+        ul.menu-inline-block li:hover {
+            background-color: #111;
+        }
+
+        .inline-span {
+            width: 100px;
+            height: 100px;
+            background-color: aqua;
+            border: 1px solid red;
+            padding: 5px;
+        }
+
+        .inline-block-span {
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            background-color: aqua;
+            border: 1px solid red;
+            padding: 5px;
+            box-sizing: border-box;
+            margin-right: 5px;
+            vertical-align: top;
+        }
+
+        .block-span {
+            display: block;
+            width: 100px;
+            height: 100px;
+            background-color: aqua;
+            border: 1px solid red;
+            padding: 5px;
+            box-sizing: border-box;
+            margin-bottom: 5px;
+        }
+
+        .centered-img {
+            display: block;
+            margin: auto;
+            width: 20%;
+            border: 2px solid red;
+        }
+
+        .caption {
+            text-align: center;
+            width: 20%;
+            margin: auto;
+            border: 2px solid red;
+        }
+
+        .img-box {
+            display: inline-block;
+            width: 120px;
+            border: 1px solid gray;
+            box-sizing: border-box;
+            text-align: center;
+            vertical-align: top;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+        }
+
+        .img-box button {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .box-title {
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Розгляд застосування властивості display для стилізації HTML-елементів</h1>
+
+    <h2>Різні значення властивості display</h2>
+
+    <div class="subtitle">Застосування display для відображення списку як блокових елементів</div>
+    <div class="menu-bar">
+        <ul class="menu-block">
+            <li><a href="https://www.w3schools.com/html/">HTML</a></li>
+            <li><a href="https://www.w3schools.com/css/">CSS</a></li>
+            <li><a href="https://www.w3schools.com/js/">JavaScript</a></li>
+        </ul>
+    </div>
+
+    <div class="subtitle">Застосування display для відображення списку посилань у вигляді горизонтального меню</div>
+    <div class="menu-bar">
+        <ul class="menu-inline">
+            <li><a href="https://www.w3schools.com/html/">HTML</a></li>
+            <li><a href="https://www.w3schools.com/css/">CSS</a></li>
+            <li><a href="https://www.w3schools.com/js/">JavaScript</a></li>
+        </ul>
+    </div>
+
+    <div class="subtitle">Застосування display для відображення списку посилань як inline-block</div>
+    <div class="menu-bar">
+        <ul class="menu-inline-block">
+            <li><a href="https://www.w3schools.com/html/">HTML</a></li>
+            <li><a href="https://www.w3schools.com/css/">CSS</a></li>
+            <li><a href="https://www.w3schools.com/js/">JavaScript</a></li>
+        </ul>
+    </div>
+
+    <h2>Властивість display для рядкових елементів</h2>
+
+    <h3>display: block</h3>
+    <p>Властивість display визначає, як елемент повинен бути відображений на сторінці, та вказує на тип відображення
+        елемента, який може мати <span class="block-span">значення</span><span class="block-span">block</span> inline,
+        inline-block, none, flex, grid і тому подібні.</p>
+
+    <h3>display: inline</h3>
+    <p>Властивість display визначає, як елемент повинен бути відображений на сторінці, та вказує на тип відображення
+        елемента, який може мати <span class="inline-span">значення</span><span class="inline-span">block</span>
+        inline, inline-block, none, flex, grid і тому подібні.</p>
+
+    <h3>display: inline-block</h3>
+    <p>Властивість display визначає, як елемент повинен бути відображений на сторінці, та вказує на тип відображення
+        елемента, який може мати <span class="inline-block-span">значення</span><span
+            class="inline-block-span">block</span> inline, inline-block, none, flex, grid і тому подібні.</p>
+
+    <h2>Центрування зображення</h2>
+    <img src="img_terre.jpg" class="centered-img" alt="Terre">
+    <div class="caption">Щоб відцентрувати зображення, слід зробити його блочним за допомогою display:block та встановити для його відступів margin:auto</div>
+
+    <h2>Різниця між display:none та visibility: hidden</h2>
+    <p>visibility:hidden приховує елемент, але він все одно займає місце в макеті.</p>
+    <p>display:none повністю видаляє елемент із документа. Він не займає місця.</p>
+
+    <div id="box1" class="img-box">
+        <div class="box-title">Box 1</div>
+        <img src="img_terre.jpg" alt="Terre">
+        <button onclick="document.getElementById('box1').style.display='none'">Видалити</button>
+    </div>
+    <div id="box2" class="img-box">
+        <div class="box-title">Box 2</div>
+        <img src="img_lights.jpg" alt="Lights">
+        <button onclick="document.getElementById('box2').style.visibility='hidden'">Приховати</button>
+    </div>
+    <div id="box3" class="img-box">
+        <div class="box-title">Box 3</div>
+        <img src="img_forest.jpg" alt="Forest">
+        <button
+            onclick="document.getElementById('box1').style.display='inline-block'; document.getElementById('box2').style.visibility='visible'">Скинути
+            все</button>
+    </div>
+</body>
+
+</html>
+

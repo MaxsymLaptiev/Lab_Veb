@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Перевірка введення числа</title>
+    <style>
+        body {
+            margin: 24px;
+            font-family: Arial, sans-serif;
+            color: #222;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input,
+        button {
+            font: inherit;
+            padding: 8px;
+        }
+
+        #result {
+            min-height: 1.5em;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Перевірка введення</h1>
+    <label for="numberInput">Введіть число від 1 до 10:</label>
+    <input id="numberInput" type="text" inputmode="decimal" autocomplete="off">
+    <button id="checkButton" type="button">Перевірити</button>
+    <p id="result"></p>
+
+    <script>
+        const numberInput = document.getElementById("numberInput");
+        const result = document.getElementById("result");
+
+        document.getElementById("checkButton").addEventListener("click", () => {
+            const enteredText = numberInput.value.trim();
+            const number = Number(enteredText);
+            const isAcceptable = enteredText !== "" && Number.isFinite(number) && number >= 1 && number <= 10;
+
+            result.textContent = isAcceptable ? "Введення прийнятне" : "Введення неприйнятне";
+        });
+    </script>
+</body>
+
+</html>

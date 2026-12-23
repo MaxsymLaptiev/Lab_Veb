@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вибір теми сторінки та музичних жанрів</title>
+    <style>
+        body {
+            color: black;
+            background-color: white;
+            font-family: "Times New Roman", serif;
+            font-size: 20px;
+        }
+
+        h1 {
+            font-size: 1.8em;
+        }
+
+        fieldset {
+            margin-top: 28px;
+        }
+
+        select,
+        textarea,
+        button {
+            font: inherit;
+        }
+
+        #genreList {
+            display: block;
+            width: max-content;
+            min-width: 90px;
+        }
+
+        #genreCount {
+            display: block;
+            width: 40px;
+            height: 24px;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 8px;
+            padding: 3px 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Вибір теми сторінки та музичних жанрів</h1>
+
+    <p>
+        <label for="theme"><strong>Виберіть кольорову тему:</strong></label>
+        <select id="theme">
+            <option value="white">White</option>
+            <option value="black">Black</option>
+            <option value="blue">Blue</option>
+            <option value="purple">Purple</option>
+            <option value="yellow">Yellow</option>
+            <option value="lime">Lime</option>
+        </select>
+    </p>
+
+    <form id="genreForm">
+        <fieldset>
+            <legend><strong>Вибір музичних жанрів:</strong></legend>
+            <label for="genreList">Виберіть декілька жанрів музики:</label>
+            <select id="genreList" name="genres" multiple size="4">
+                <option selected>R&amp;B</option>
+                <option>Jazz</option>
+                <option>Blues</option>
+                <option>New Age</option>
+                <option>Classical</option>
+                <option>Country</option>
+                <option>Electronic</option>
+                <option>Hip-Hop</option>
+                <option>Pop</option>
+                <option>Rock</option>
+            </select>
+
+            <label for="genreCount">Вибрано жанрів:</label>
+            <textarea id="genreCount" readonly>1</textarea>
+            <button type="submit">Відправити</button>
+        </fieldset>
+    </form>
+
+    <script>
+        const genreForm = document.getElementById("genreForm");
+        const genreList = document.getElementById("genreList");
+        const genreCount = document.getElementById("genreCount");
+
+        genreForm.addEventListener("click", function () {
+            let selectedCount = 0;
+            for (let index = 0; index < genreList.options.length; index++) {
+                if (genreList.options[index].selected) {
+                    selectedCount++;
+                }
+            }
+            genreCount.value = selectedCount;
+        });
+
+        document.getElementById("theme").onchange = function () {
+            switch (this.value) {
+                case "white":
+                    document.body.style.backgroundColor = "white";
+                    document.body.style.color = "black";
+                    break;
+                case "black":
+                    document.body.style.backgroundColor = "black";
+                    document.body.style.color = "white";
+                    break;
+                case "blue":
+                    document.body.style.backgroundColor = "blue";
+                    document.body.style.color = "yellow";
+                    break;
+                case "purple":
+                    document.body.style.backgroundColor = "purple";
+                    document.body.style.color = "white";
+                    break;
+                case "yellow":
+                    document.body.style.backgroundColor = "yellow";
+                    document.body.style.color = "darkgray";
+                    break;
+                case "lime":
+                    document.body.style.backgroundColor = "lime";
+                    document.body.style.color = "purple";
+                    break;
+            }
+        };
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Керування взаємним розташуванням HTML-елементів</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            margin: 0;
+            padding: 0;
+            color: #000;
+        }
+
+        header {
+            background: #808080;
+            color: white;
+            padding: 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .main-layout {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .sidebar {
+            width: 12%;
+            background-color: #33b5e5;
+            padding: 15px 0;
+            flex-shrink: 0;
+            box-sizing: border-box;
+        }
+
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar li a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 8px;
+            margin: 4px;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .sidebar li a:hover {
+            background-color: #0099cc;
+        }
+
+        .content {
+            width: 88%;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        h3 {
+            font-size: 14px;
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        p {
+            font-size: 13px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .float-block {
+            margin-bottom: 20px;
+        }
+
+        .float-block p {
+            font-size: large;
+        }
+
+        .img-left {
+            float: left;
+            width: 170px;
+            margin-right: 15px;
+        }
+
+        .img-right {
+            float: right;
+            width: 170px;
+            margin-left: 15px;
+        }
+
+        .img-none {
+            float: none;
+            width: 170px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .box-container {
+            margin-bottom: 10px;
+        }
+
+        .box-d1 {
+            border: 3px solid green;
+            float: left;
+            padding: 10px;
+            margin-right: 5px;
+            background: #fff;
+        }
+
+        .box-d2 {
+            border: 3px solid blue;
+            float: left;
+            padding: 10px;
+            margin-right: 5px;
+            background: #fff;
+        }
+
+        .box-d3 {
+            border: 3px solid red;
+            padding: 10px;
+            background: #fff;
+            margin-top: 5px;
+        }
+
+        .box-d3-clear {
+            border: 3px solid red;
+            padding: 10px;
+            background: #fff;
+            clear: left;
+            margin-top: 5px;
+        }
+
+        .box-d2-clear {
+            border: 3px solid blue;
+            float: left;
+            padding: 10px;
+            margin-right: 5px;
+            clear: left;
+            background: #fff;
+        }
+
+        .clearfix::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+
+        .row-box {
+            float: left;
+            padding: 40px;
+            font-size: large;
+            font-weight: bold;
+            text-align: center;
+            color: black;
+            box-sizing: border-box;
+        }
+
+        .r1 {
+            background: red;
+            width: 160px;
+        }
+
+        .r2 {
+            background: yellow;
+            width: 160px;
+        }
+
+        .r3 {
+            background: green;
+            width: 160px;
+        }
+
+        .r4 {
+            background: gray;
+            width: 200px;
+        }
+
+        .full-row-box {
+            float: left;
+            padding: 40px;
+            font-size: large;
+            font-weight: bold;
+            text-align: center;
+            color: black;
+            box-sizing: border-box;
+        }
+
+        .fr1 {
+            background: red;
+            width: 25%;
+        }
+
+        .fr2 {
+            background: yellow;
+            width: 25%;
+        }
+
+        .fr3 {
+            background: green;
+            width: 25%;
+        }
+
+        .fr4 {
+            background: gray;
+            width: 25%;
+        }
+
+        .of-box {
+            float: left;
+            width: 240px;
+            height: 83px;
+            background: coral;
+            border: 1px solid #a3522a;
+            margin: 10px;
+        }
+
+        .two-cols-demo {
+            columns: 2;
+            column-gap: 20px;
+        }
+
+        .col-card {
+            border: 3px solid #4CAF50;
+            padding: 5px;
+            width: 100%;
+            box-sizing: border-box;
+            break-inside: avoid;
+        }
+
+        .col-card img {
+            float: right;
+            width: 170px;
+            margin-left: 10px;
+        }
+
+        .columns-explanation {
+            margin-top: 15px;
+        }
+
+        footer {
+            background: #808080;
+            color: white;
+            padding: 15px;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Керування взаємним розташуванням HTML-елементів</h1>
+    </header>
+
+    <div class="main-layout">
+        <div class="sidebar">
+            <ul>
+                <li><a href="#float-sec">Властивість float</a></li>
+                <li><a href="#clear-sec">Скидання float</a></li>
+                <li><a href="#row-sec">Розташування в ряд</a></li>
+                <li><a href="#overflow-sec">Властивість overflow</a></li>
+                <li><a href="#columns-sec">Властивість columns</a></li>
+            </ul>
+        </div>
+
+        <div class="content">
+            <h2 id="float-sec">Властивість float: left, right, none</h2>
+            <div class="float-block clearfix">
+                <img src="img_forest.jpg" class="img-left" alt="Forest">
+                <p>Властивість float в CSS вказує браузеру, як розташовувати навколишні елементи відносно блокового
+                    елемента, зокрема, як інші елементи повинні обводити (обтікати) його. Використання властивості float
+                    дозволяє елементам займати доступний простір у батьківському контейнері, що особливо корисно для
+                    створення різноманітних макетів та розміщення елементів поруч. Проте важливо враховувати, що
+                    елементи, які використовують float, можуть вплинути на поток контенту, тому потрібно правильно
+                    керувати цією властивістю для досягнення бажаного вигляду сторінки.</p>
+            </div>
+
+            <div class="float-block clearfix">
+                <img src="img_forest.jpg" class="img-right" alt="Forest">
+                <p>Властивість float в CSS вказує браузеру, як розташовувати навколишні елементи відносно блокового
+                    елемента, зокрема, як інші елементи повинні обводити (обтікати) його. Використання властивості float
+                    дозволяє елементам займати доступний простір у батьківському контейнері, що особливо корисно для
+                    створення різноманітних макетів та розміщення елементів поруч. Проте важливо враховувати, що
+                    елементи, які використовують float, можуть вплинути на поток контенту, тому потрібно правильно
+                    керувати цією властивістю для досягнення бажаного вигляду сторінки.</p>
+            </div>
+
+            <div class="float-block clearfix">
+                <img src="img_forest.jpg" class="img-none" alt="Forest">
+                <p>Властивість float в CSS вказує браузеру, як розташовувати навколишні елементи відносно блокового
+                    елемента, зокрема, як інші елементи повинні обводити (обтікати) його. Використання властивості float
+                    дозволяє елементам займати доступний простір у батьківському контейнері, що особливо корисно для
+                    створення різноманітних макетів та розміщення елементів поруч. Проте важливо враховувати, що
+                    елементи, які використовують float, можуть вплинути на поток контенту, тому потрібно правильно
+                    керувати цією властивістю для досягнення бажаного вигляду сторінки.</p>
+            </div>
+
+            <h2 id="clear-sec">Скидання float для очищення плавання в макеті за допомогою clear</h2>
+
+            <h3>Без clear</h3>
+            <div class="box-container clearfix">
+                <div class="box-d1">Перший блок</div>
+                <div class="box-d2">Блок 2</div>
+                <div class="box-d3">Блок 3</div>
+            </div>
+            <p>Зверніть увагу, що div2 стоїть після div1 у коді HTML. Однак, оскільки плаваючий div1 в потоці
+                розташовується ліворуч, текст div2 обтікає div1.</p>
+
+            <h3>З clear у div3</h3>
+            <div class="box-container clearfix">
+                <div class="box-d1">Перший блок</div>
+                <div class="box-d2">Блок 2</div>
+                <div class="box-d3-clear">Блок 3</div>
+            </div>
+
+            <h3>З clear у div2 та div3</h3>
+            <div class="box-container clearfix">
+                <div class="box-d1">Перший блок</div>
+                <div class="box-d2-clear">Блок 2</div>
+                <div class="box-d3-clear">Блок 3</div>
+            </div>
+
+            <h2 id="row-sec">Розташування в ряд елементів один за одним за допомогою float</h2>
+            <h3>Розташування плаваючих один за одним блоків в ряд за допомогою float: left</h3>
+            <div class="clearfix" style="margin-bottom: 20px;">
+                <div class="row-box r1">Блок 1</div>
+                <div class="row-box r2">Блок 2</div>
+                <div class="row-box r3">Блок 3</div>
+                <div class="row-box r4">Широкий блок</div>
+            </div>
+
+            <h3>Розташування плаваючих блоків фіксованого розміру на всю ширину вікна браузера</h3>
+            <div class="clearfix" style="margin-bottom: 20px;">
+                <div class="full-row-box fr1">Блок 1</div>
+                <div class="full-row-box fr2">Блок 2</div>
+                <div class="full-row-box fr3">Блок 3</div>
+                <div class="full-row-box fr4">Широкий блок</div>
+            </div>
+
+            <h2 id="overflow-sec">Властивість overflow: visible, hidden, scroll, auto</h2>
+            <div class="clearfix" style="margin-bottom: 20px;">
+                <div class="of-box" style="overflow: visible;">Властивість overflow визначає, як слід поводитися
+                    контенту, що виходить за межі елемента, в якому він розташований; вона дозволяє керувати
+                    відображенням контенту за межами області видимості контейнера.</div>
+                <div class="of-box" style="overflow: hidden;">Властивість overflow визначає, як слід поводитися
+                    контенту, що виходить за межі елемента, в якому він розташований; вона дозволяє керувати
+                    відображенням контенту за межами області видимості контейнера.</div>
+                <div class="of-box" style="overflow: scroll;">Властивість overflow визначає, як слід поводитися
+                    контенту, що виходить за межі елемента, в якому він розташований; вона дозволяє керувати
+                    відображенням контенту за межами області видимості контейнера.</div>
+                <div class="of-box" style="overflow: auto;">Властивість overflow визначає, як слід поводитися
+                    контенту, що виходить за межі елемента, в якому він розташований; вона дозволяє керувати
+                    відображенням контенту за межами області видимості контейнера.</div>
+            </div>
+
+            <h2 id="columns-sec">Властивість columns</h2>
+            <div class="two-cols-demo">
+                <div class="col-card">
+                    <p>Без overflow</p>
+                    <img src="img_forest.jpg" alt="Forest">
+                </div>
+                <div class="col-card" style="overflow: auto;">
+                    <p>З overflow</p>
+                    <img src="img_forest.jpg" alt="Forest">
+                </div>
+            </div>
+
+            <p class="columns-explanation">У першій колонці зображення плаває праворуч, але його контейнер без
+                overflow не охоплює float. У другій колонці overflow:auto створює новий контекст форматування, тому
+                контейнер охоплює зображення.</p>
+
+            <h2 id="conclusion-sec">Заключення</h2>
+            <p>Наведена інформація надана для поліпшення розуміння та ефективного використання CSS у веб-дизайні,
+                особливий акцент робиться на керуванні взаємним розташуванням HTML-елементів, на розгляді інструментів
+                для створення гнучких та привабливих макетів з інтуїтивно зрозумілим розташуванням елементів на
+                веб-сторінці.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Для кращого вивчення матеріалу рекомендується змінювати розмір вікна браузера.</p>
+    </footer>
+</body>
+
+</html>

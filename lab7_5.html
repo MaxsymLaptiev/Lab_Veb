@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Таблиця значень функцій</title>
+    <style>
+        body {
+            margin: 8px;
+            font-family: "Times New Roman", serif;
+            color: #111;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        #maximum {
+            width: 56px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(300px, 480px) minmax(280px, 1fr);
+            gap: 36px;
+            align-items: start;
+        }
+
+        h2 {
+            font-size: 24px;
+        }
+
+        table {
+            border-collapse: collapse;
+            font-size: 16px;
+        }
+
+        th,
+        td {
+            border: 1px solid #222;
+            padding: 3px 7px;
+            text-align: center;
+        }
+
+        th {
+            background: #eee;
+        }
+
+        #chat {
+            min-height: 320px;
+            max-height: 65vh;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .message {
+            position: relative;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            width: min(260px, 92%);
+            min-height: 100px;
+            margin: 18px 0;
+            padding: 20px 24px 14px;
+            border-radius: 12px;
+        }
+
+        .message img {
+            width: 32px;
+            height: 32px;
+            flex: none;
+        }
+
+        .message p {
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .message .remove {
+            position: absolute;
+            top: 3px;
+            right: 7px;
+            border: 0;
+            background: transparent;
+            font: 20px Arial, sans-serif;
+            line-height: 1;
+            padding: 0;
+        }
+
+        .message.warning {
+            background: red;
+            margin-right: auto;
+        }
+
+        .message.chat {
+            background: #00dddd;
+            margin-left: 300px;
+        }
+
+        @media (max-width: 760px) {
+            .workspace {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            #chat {
+                min-height: 120px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Приклад створення таблиці зі значеннями різних функцій</h1>
+    <div class="controls">
+        <label for="maximum">Введіть верхню межу цілих значень, що розглядаються:</label>
+        <input id="maximum" type="number" min="1" max="170" value="">
+        <button id="generate" type="button">Згенерувати таблицю</button>
+    </div>
+
+    <div class="workspace">
+        <section>
+            <h2>Таблиця зі значеннями функцій:</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Число</th>
+                        <th>Квадрат</th>
+                        <th>Корінь</th>
+                        <th>Синус</th>
+                        <th>Факторіал</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </section>
+        <aside>
+            <h2>Повідомлення програми</h2>
+            <div id="chat" aria-live="polite" aria-label="Чат повідомлень програми"></div>
+        </aside>
+    </div>
+
+    <script>
+        const maximumField = document.getElementById("maximum");
+        const tableBody = document.getElementById("tableBody");
+        const chat = document.getElementById("chat");
+
+        function displayMessage(text, type) {
+            const message = document.createElement("article");
+            message.className = `message ${type}`;
+
+            const icon = document.createElement("img");
+            icon.src = type === "warning" ? "warning.png" : "chat.png";
+            icon.alt = type === "warning" ? "Попередження" : "Повідомлення";
+
+            const messageText = document.createElement("p");
+            messageText.textContent = text;
+
+            const removeButton = document.createElement("button");
+            removeButton.className = "remove";
+            removeButton.type = "button";
+            removeButton.textContent = "x";
+            removeButton.setAttribute("aria-label", "Видалити повідомлення");
+            removeButton.addEventListener("click", () => message.remove());
+
+            message.append(icon, messageText, removeButton);
+            chat.appendChild(message);
+        }
+
+        function generateTable() {
+            const maximum = Number(maximumField.value);
+            tableBody.replaceChildren();
+
+            if (!Number.isInteger(maximum) || maximum < 1 || maximum > 170) {
+                displayMessage("Введіть ціле число від 1 до 170.", "warning");
+                return;
+            }
+
+            let factorial = 1;
+            for (let number = 1; number <= maximum; number++) {
+                factorial *= number;
+                const row = document.createElement("tr");
+                const values = [
+                    number,
+                    number ** 2,
+                    Math.sqrt(number).toFixed(3),
+                    Math.sin(number).toFixed(3),
+                    factorial >= 100000000 ? factorial.toPrecision(4) : factorial.toString()
+                ];
+
+                for (let column = 0; column < values.length; column++) {
+                    const cell = document.createElement("td");
+                    cell.textContent = values[column];
+                    row.appendChild(cell);
+                }
+                tableBody.appendChild(row);
+            }
+
+            displayMessage(`Таблиця побудована для ${maximum} рядків`, "chat");
+        }
+
+        document.getElementById("generate").addEventListener("click", () => {
+            generateTable();
+        });
+
+        
+    </script>
+</body>
+
+</html>

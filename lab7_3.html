@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Застосування циклу for</title>
+    <style>
+        body {
+            margin: 0;
+            color: #111;
+            font-family: "Times New Roman", serif;
+        }
+
+        h1,
+        h2,
+        p,
+        button,
+        label,
+        input {
+            margin-left: 0;
+        }
+
+        h1 {
+            font-size: 28px;
+        }
+
+        h2 {
+            font-size: 23px;
+        }
+
+        #circleCanvas {
+            display: block;
+            width: 100%;
+            height: 50vh;
+        }
+
+        #contacts {
+            margin: 1em 0;
+        }
+
+        #surname {
+            width: 160px;
+        }
+
+        button {
+            font: 14px Arial, sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Застосування циклу for для пошуку контактів та малювання кіл в canvas</h1>
+
+    <h2>Малювання випадкових кіл в елементі canvas</h2>
+    <canvas id="circleCanvas"></canvas>
+    <button id="drawCircles" type="button">Випадкові кола</button>
+
+    <h2>Пошук контактів в списку контактів</h2>
+    <p id="contacts"></p>
+    <label for="surname">Пошук за іменем контакту:</label>
+    <input id="surname" type="text" value="Прізвище5">
+    <br>
+    <button id="findPhone" type="button">Пошук номера телефона</button>
+    <p id="searchResult" aria-live="polite"></p>
+
+    <script>
+        const canvas = document.getElementById("circleCanvas");
+        const context = canvas.getContext("2d");
+
+        function resizeCanvas() {
+            canvas.width = document.documentElement.clientWidth;
+            canvas.height = Math.floor(window.innerHeight / 2);
+        }
+
+        resizeCanvas();
+        window.addEventListener("resize", resizeCanvas);
+
+        document.getElementById("drawCircles").addEventListener("click", () => {
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            context.fillStyle = "red";
+            context.globalAlpha = 0.5;
+
+            for (let circle = 0; circle < 100; circle++) {
+                const centerX = Math.random() * canvas.width;
+                const centerY = Math.random() * canvas.height;
+                const radius = Math.random() * 50;
+                context.beginPath();
+                context.arc(centerX, centerY, radius, 0, 2 * Math.PI);
+                context.fill();
+            }
+
+            context.globalAlpha = 1;
+        });
+
+        const contacts = [
+            "Прізвище1:123-45-61",
+            "Прізвище2:123-45-62",
+            "Прізвище3:123-45-63",
+            "Прізвище4:123-45-64",
+            "Прізвище5:123-45-67"
+        ];
+        const contactsOutput = document.getElementById("contacts");
+        let surnames = "Список контактів: ";
+
+        for (let index = 0; index < contacts.length; index++) {
+            const contactParts = contacts[index].split(":");
+            surnames += contactParts[0];
+            if (index < contacts.length - 1) {
+                surnames += ", ";
+            }
+        }
+        contactsOutput.textContent = surnames + ".";
+
+        document.getElementById("findPhone").addEventListener("click", () => {
+            const targetSurname = document.getElementById("surname").value.trim();
+            const searchResult = document.getElementById("searchResult");
+            let message = `Контакт ${targetSurname} не знайдено.`;
+
+            for (let index = 0; index < contacts.length; index++) {
+                const contactParts = contacts[index].split(":");
+                const surname = contactParts[0];
+                const phone = contactParts[1];
+
+                if (surname === targetSurname) {
+                    message = `${surname} має телефонний номер ${phone}.`;
+                    break;
+                }
+            }
+
+            searchResult.textContent = message;
+        });
+    </script>
+</body>
+
+</html>

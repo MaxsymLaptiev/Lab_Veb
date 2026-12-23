@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Використання технології Flexbox в CSS</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 22px;
+            margin-bottom: 20px;
+            color: #212529;
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 16px;
+            margin: 30px 0 15px;
+            color: #212529;
+            font-weight: bold;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #2c3e50;
+            padding: 12px 20px;
+            border-radius: 4px;
+            color: white;
+        }
+
+        .logo {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .auth-btn {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .align-section {
+            background-color: #e2e8f0;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            padding: 40px;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: relative;
+        }
+
+        .align-section::before,
+        .align-section::after {
+            content: '›';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #94a3b8;
+            font-size: 24px;
+        }
+
+        .align-section::before {
+            content: '‹';
+            left: 10px;
+        }
+
+        .align-section::after {
+            right: 10px;
+        }
+
+        .box {
+            width: 100px;
+            height: 80px;
+            background-color: #3b82f6;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 4px;
+            padding: 10px;
+        }
+
+        .box.special {
+            order: -1;
+            align-self: flex-end;
+            background-color: #ef4444;
+            height: 100px;
+        }
+
+        .cards-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .card {
+            flex: 1 1 300px;
+            background-color: white;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        .card h4 {
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #1e293b;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>Дослідження можливостей технології Flexbox</h1>
+
+        <h2>1. Гнучка навігаційна панель (Flexbox)</h2>
+        <nav class="navbar">
+            <div class="logo">FlexLogo</div>
+            <ul class="nav-links">
+                <li><a href="#">Головна</a></li>
+                <li><a href="#">Послуги</a></li>
+                <li><a href="#">Про нас</a></li>
+                <li><a href="#">Контакти</a></li>
+            </ul>
+            <button class="auth-btn">Увійти</button>
+        </nav>
+
+        <h2>2. Вирівнювання та керування порядком елементів (justify-content, align-items, align-self, order)</h2>
+        <div class="align-section">
+            <div class="box special">
+                Блок 2<br>(order:<br>-1, align-<br>self:<br>flex-end)
+            </div>
+            <div class="box">Блок 1</div>
+            <div class="box">Блок 3</div>
+            <div class="box">Блок 4</div>
+        </div>
+
+        <h2>3. Адаптивна сітка карток з вирівнюванням висоти (flex-wrap, flex: 1 1 300px)</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <h4>Картка 1</h4>
+                <p>Flexbox автоматично вирівнює висоту всіх карток в одному рядку незалежно від обсягу контенту.</p>
+            </div>
+            <div class="card">
+                <h4>Картка 2</h4>
+                <p>Використання властивості flex: 1 1 300px дозволяє елементам розтягуватися та заповнювати вільний
+                    простір, а при зменшенні вікна переноситися на новий рядок.</p>
+            </div>
+            <div class="card">
+                <h4>Картка 3</h4>
+                <p>Короткий вміст картки.</p>
+            </div>
+            <div class="card">
+                <h4>Картка 4</h4>
+                <p>Ще одна картка для демонстрації перенесення рядків та заповнення залишкової ширини контейнера.</p>
+            </div>
+            <div class="card">
+                <h4>Картка 5</h4>
+                <p>При зменшенні ширини вікна картки переносяться на нові рядки завдяки flex-wrap.</p>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

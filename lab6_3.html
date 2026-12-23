@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Об'єм циліндра</title>
+    <style>
+        body {
+            margin: 24px;
+            font-family: Arial, sans-serif;
+            color: #222;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: max-content minmax(180px, 260px);
+            gap: 12px;
+            align-items: center;
+            max-width: 520px;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 8px;
+            font: inherit;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Об'єм циліндра</h1>
+    <form id="cylinderForm" autocomplete="off">
+        <label for="radius">Радіус</label>
+        <input id="radius" name="radius" type="number" min="0" step="any" placeholder="Введіть радіус">
+
+        <label for="height">Висота</label>
+        <input id="height" name="height" type="number" min="0" step="any" placeholder="Введіть висоту">
+
+        <label for="volume">Об'єм циліндра</label>
+        <input id="volume" name="volume" type="text" readonly aria-describedby="volumeHint"
+            placeholder="Фокус для обчислення">
+    </form>
+    <p id="volumeHint">Введіть радіус і висоту, а потім перейдіть до поля об'єму.</p>
+
+    <script>
+        const radiusField = document.getElementById("radius");
+        const heightField = document.getElementById("height");
+        const volumeField = document.getElementById("volume");
+
+        volumeField.addEventListener("focus", () => {
+            const radius = Number(radiusField.value);
+            const height = Number(heightField.value);
+
+            if (radiusField.value === "" || heightField.value === "") {
+                volumeField.value = "";
+                return;
+            }
+
+            const volume = Math.PI * radius ** 2 * height;
+            volumeField.value = volume.toFixed(2);
+        });
+    </script>
+</body>
+
+</html>

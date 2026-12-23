@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Календар на вказаний місяць</title>
+    <style>
+        body {
+            margin: 12px;
+            color: #111;
+            font-family: "Times New Roman", serif;
+        }
+
+        h1 {
+            margin-bottom: 28px;
+            font-size: 36px;
+        }
+
+        .controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 24px;
+        }
+
+        .controls input {
+            width: 78px;
+            box-sizing: border-box;
+            padding: 3px;
+            font: 24px "Times New Roman", serif;
+        }
+
+        table {
+            margin-top: 28px;
+            border-collapse: collapse;
+            font-size: 24px;
+        }
+
+        th,
+        td {
+            width: 44px;
+            height: 37px;
+            border: 2px solid #222;
+            text-align: center;
+        }
+
+        th {
+            background: #e7e7e7;
+        }
+
+        td[data-date] {
+            color: #0645ad;
+            cursor: pointer;
+        }
+
+        td.important {
+            color: white;
+            background: red;
+        }
+
+        #message {
+            min-height: 1em;
+            color: #a00;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Календар на вказаний місяць</h1>
+    <div class="controls">
+        <label for="month">Місяць:</label>
+        <input id="month" type="number" min="1" max="12" value="12">
+        <label for="year">Рік:</label>
+        <input id="year" type="number" min="100" max="9999" value="2026">
+    </div>
+    <p id="message" aria-live="polite"></p>
+    <table aria-label="Календар вибраного місяця">
+        <thead>
+            <tr>
+                <th>ПН</th>
+                <th>ВТ</th>
+                <th>СР</th>
+                <th>ЧТ</th>
+                <th>ПТ</th>
+                <th>СБ</th>
+                <th>НД</th>
+            </tr>
+        </thead>
+        <tbody id="calendarBody"></tbody>
+    </table>
+
+    <script>
+        const monthField = document.getElementById("month");
+        const yearField = document.getElementById("year");
+        const calendarBody = document.getElementById("calendarBody");
+        const message = document.getElementById("message");
+
+        function buildCalendar() {
+            const month = Number(monthField.value);
+            const year = Number(yearField.value);
+            calendarBody.replaceChildren();
+            message.textContent = "";
+
+            if (!monthField.value || !yearField.value || !monthField.validity.valid || !yearField.validity.valid) {
+                message.textContent = "Вкажіть місяць від 1 до 12 та коректний рік.";
+                return;
+            }
+
+            const daysInMonth = new Date(year, month, 0).getDate();
+            const firstDay = (new Date(year, month - 1, 1).getDay() + 6) % 7;
+            let currentDate = 1;
+            let weekIndex = 0;
+
+            while (currentDate <= daysInMonth) {
+                const row = document.createElement("tr");
+
+                for (let weekday = 0; weekday < 7; weekday++) {
+                    const cell = document.createElement("td");
+                    const isLeadingBlank = weekIndex === 0 && weekday < firstDay;
+
+                    if (!isLeadingBlank && currentDate <= daysInMonth) {
+                        cell.textContent = currentDate;
+                        cell.dataset.date = currentDate;
+                        currentDate++;
+                    }
+
+                    row.appendChild(cell);
+                }
+
+                calendarBody.appendChild(row);
+                weekIndex++;
+            }
+        }
+
+        monthField.addEventListener("input", buildCalendar);
+        yearField.addEventListener("input", buildCalendar);
+
+        calendarBody.addEventListener("click", (event) => {
+            if (event.target.matches("td[data-date]")) {
+                event.target.classList.toggle("important");
+            }
+        });
+
+        buildCalendar();
+    </script>
+</body>
+
+</html>

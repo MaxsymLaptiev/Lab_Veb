@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Оцінка за балами</title>
+    <style>
+        body {
+            color: #111;
+            font-family: "Times New Roman", serif;
+            font-size: 20px;
+            max-width: 680px;
+        }
+
+        h1 {
+            font-size: 1.5em;
+        }
+
+        .field-row {
+            margin: 12px 0 0;
+        }
+
+        label {
+            display: inline-block;
+        }
+
+        #score {
+            width: 225px;
+            font: inherit;
+        }
+
+        #grade {
+            display: block;
+            width: 215px;
+            height: 28px;
+            box-sizing: border-box;
+            font: 16px "Times New Roman", serif;
+        }
+
+        button {
+            margin-top: 6px;
+            font: 16px Arial, sans-serif;
+            padding: 3px 8px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Зареєструйте свою оцінку з балами</h1>
+
+    <form id="gradeForm" action="https://www.w3schools.com/action_page.php" method="get">
+        <div class="field-row">
+            <label for="score">Введіть отримані бали:</label>
+            <input id="score" name="score" type="number" step="any">
+        </div>
+        <div class="field-row">
+            <label for="grade">Отримана оцінка:</label>
+            <textarea id="grade" readonly>Немає оцінки</textarea>
+        </div>
+        <button type="submit">Відправити</button>
+    </form>
+
+    <script>
+        const scoreField = document.getElementById("score");
+        const gradeField = document.getElementById("grade");
+        const grades = [
+            { minimum: 90, text: "Відмінно", color: "deepskyblue" },
+            { minimum: 75, text: "Добре", color: "lightgreen" },
+            { minimum: 60, text: "Задовільно", color: "yellow" },
+            { minimum: -Infinity, text: "Незадовільно", color: "tomato" }
+        ];
+
+        function updateGrade() {
+            if (scoreField.value === "" || !scoreField.validity.valid) {
+                gradeField.value = "Немає оцінки";
+                gradeField.style.backgroundColor = "";
+                return;
+            }
+
+            const score = Number(scoreField.value);
+            const grade = grades.find((item) => score >= item.minimum);
+            gradeField.value = grade.text;
+            gradeField.style.backgroundColor = grade.color;
+        }
+
+        scoreField.addEventListener("input", updateGrade);
+
+        const submittedScore = new URLSearchParams(window.location.search).get("score");
+        if (submittedScore !== null) {
+            scoreField.value = submittedScore;
+            updateGrade();
+        }
+    </script>
+</body>
+
+</html>

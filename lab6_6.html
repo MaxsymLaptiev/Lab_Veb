@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Елементи роботи JavaScript з Window Object</title>
+    <style>
+        body {
+            margin: 10px;
+            padding: 10px;
+            border: 1px solid #4b83c3;
+            color: #111;
+            font-family: "Times New Roman", serif;
+            font-size: 20px;
+        }
+
+        #pageAddress {
+            width: min(380px, 90%);
+            font: inherit;
+        }
+
+        button {
+            font: 16px Arial, sans-serif;
+            padding: 3px 8px;
+        }
+
+        #result {
+            min-height: 1.2em;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Елементи роботи JavaScript з Window Object</h1>
+    <p>Це демонстрація методів open та close з об'єктом window, що викликаються JavaScript за допомогою кнопок.</p>
+
+    <p>
+        <label for="pageAddress">Введіть адресу сторінки, яку бажаєте відкрити:</label>
+        <input id="pageAddress" type="text" autocomplete="url">
+    </p>
+
+    <p>Натисніть першу кнопку, щоб відкрити нове вікно браузера, і натисніть другу кнопку, щоб закрити це вікно.</p>
+    <button id="openWindow" type="button">Відкрий нове вікно</button>
+    <button id="closeWindow" type="button">Закрий нове вікно</button>
+    <p id="result" aria-live="polite"></p>
+
+    <script>
+        let newWindow = null;
+        const addressField = document.getElementById("pageAddress");
+        const result = document.getElementById("result");
+
+        document.getElementById("openWindow").addEventListener("click", () => {
+            let address = addressField.value.trim();
+            if (address === "") {
+                address = "about:blank";
+            } else if (!/^[a-z][a-z\d+.-]*:/i.test(address)) {
+                address = `https://${address}`;
+            }
+
+            newWindow = window.open(address, "", "width=1000,height=800,left=300,top=100");
+            result.textContent = "";
+        });
+
+        document.getElementById("closeWindow").addEventListener("click", () => {
+            const agreed = window.confirm("Натисніть OK, щоб погодитися закрити вікно, інакше натисніть Скасувати");
+
+            if (agreed) {
+                if (newWindow && !newWindow.closed) {
+                    newWindow.close();
+                }
+                result.textContent = "Ви натиснули ОК!";
+            } else {
+                result.textContent = "Ви натиснули Скасувати!";
+            }
+        });
+    </script>
+</body>
+
+</html>

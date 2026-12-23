@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Прості дії з JavaScript</title>
+    <style>
+        body {
+            margin: 5px;
+            padding: 10px;
+            border: 1px solid #4b83c3;
+            color: #111;
+            font-family: "Times New Roman", serif;
+            font-size: 20px;
+        }
+
+        .clickable {
+            cursor: pointer;
+        }
+
+        #insertedText {
+            background: yellow;
+        }
+
+        .lamp-controls {
+            display: flex;
+            align-items: end;
+            gap: 12px;
+            margin: 12px 0;
+        }
+
+        #bulb {
+            width: 80px;
+            height: 150px;
+            object-fit: contain;
+        }
+
+        button {
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Прості дії з JavaScript</h1>
+
+    <p><span id="firstPart" class="clickable">Демонстрація використання JavaScript:</span>
+        <span id="insertedText"></span>.
+    </p>
+
+    <p id="scriptPlacement" class="clickable">Скрипти можуть бути розміщені в розділах body або head або одночасно в
+        обох цих розділах HTML-сторінки.</p>
+
+    <button id="changeSentence" type="button">Змінити речення</button>
+    <button id="showTime" type="button">Відобразити час</button>
+    <p id="timeOutput" class="clickable" hidden></p>
+
+    <h2>Що може робити JavaScript?</h2>
+    <p>JavaScript може змінювати значення атрибутів HTML, наприклад атрибута src, що визначає джерело зображення.</p>
+    <div class="lamp-controls">
+        <button id="lightOn" type="button">Включити світло</button>
+        <img id="bulb" src="pic_bulboff.gif" alt="Вимкнена лампочка">
+        <button id="lightOff" type="button">Вимкнути світло</button>
+    </div>
+
+    <h2>Що ще може робити JavaScript?</h2>
+    <p id="styleDemo">JavaScript може змінювати стиль елемента HTML та приховувати його.</p>
+    <button id="increaseText" type="button">Збільш текст</button>
+    <button id="resetText" type="button">Зменш текст</button>
+    <button id="hideText" type="button">Приховай текст</button>
+    <button id="showText" type="button">Відобрази текст</button>
+
+    <script>
+        const clickedPhrase = "ці зміни відбулися як реакція на подію клікання мишкою";
+        const insertedText = document.getElementById("insertedText");
+        const scriptPlacement = document.getElementById("scriptPlacement");
+        insertedText.innerHTML = " ця частина речення вставлена за допомогою JavaScript";
+        insertedText.style.background = "yellow";
+
+        function changeText(element, text) {
+            element.textContent = text;
+        }
+
+        document.getElementById("firstPart").addEventListener("click", () => {
+            changeText(insertedText, clickedPhrase);
+        });
+        insertedText.addEventListener("click", () => {
+            insertedText.style.background = "gray";
+        });
+        scriptPlacement.addEventListener("click", () => {
+            changeText(scriptPlacement, clickedPhrase);
+        });
+
+        document.getElementById("changeSentence").addEventListener("click", function changeSentence() {
+            changeText(scriptPlacement, "Розміщення скриптів у нижній частині елемента body покращує швидкість відображення, оскільки інтерпретація скриптів уповільнює відображення веб-сторінки");
+        });
+
+        const timeOutput = document.getElementById("timeOutput");
+        document.getElementById("showTime").addEventListener("click", () => {
+            timeOutput.hidden = false;
+            changeText(timeOutput, new Date().toLocaleString("uk-UA"));
+        });
+        timeOutput.addEventListener("click", () => {
+            changeText(timeOutput, "Упс! Натисни ще раз кнопку");
+        });
+
+        const bulb = document.getElementById("bulb");
+        document.getElementById("lightOn").addEventListener("click", () => {
+            bulb.src = "pic_bulbon.gif";
+            bulb.alt = "Увімкнена лампочка";
+        });
+        document.getElementById("lightOff").addEventListener("click", () => {
+            bulb.src = "pic_bulboff.gif";
+            bulb.alt = "Вимкнена лампочка";
+        });
+
+        const styleDemo = document.getElementById("styleDemo");
+        document.getElementById("increaseText").addEventListener("click", () => {
+            styleDemo.style.fontSize = "26px";
+        });
+        document.getElementById("resetText").addEventListener("click", () => {
+            styleDemo.style.fontSize = "16px";
+        });
+        document.getElementById("hideText").addEventListener("click", () => {
+            styleDemo.style.display = "none";
+        });
+        document.getElementById("showText").addEventListener("click", () => {
+            styleDemo.style.display = "block";
+        });
+    </script>
+</body>
+
+</html>

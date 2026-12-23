@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Реєстрація</title>
+    <style>
+        body {
+            margin: 24px;
+            color: #222;
+            font-family: Arial, sans-serif;
+        }
+
+        main {
+            max-width: 520px;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: max-content minmax(180px, 1fr);
+            gap: 12px;
+            align-items: center;
+        }
+
+        label {
+            font-weight: 600;
+        }
+
+        input,
+        button {
+            box-sizing: border-box;
+            padding: 9px;
+            font: inherit;
+        }
+
+        #greeting {
+            min-height: 1.5em;
+        }
+
+        button {
+            grid-column: 2;
+            justify-self: start;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Реєстрація</h1>
+        <p id="greeting" aria-live="polite"></p>
+        <p id="registrationStatus" aria-live="polite"></p>
+        <form id="registrationForm" action="#" method="get" novalidate>
+            <label for="fullName">Ім'я з прізвищем</label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name">
+
+            <label for="age">Вік</label>
+            <input id="age" name="age" type="number" min="1" step="1" inputmode="numeric">
+
+            <button type="submit">Реєстрація</button>
+        </form>
+    </main>
+
+    <script>
+        const greeting = document.getElementById("greeting");
+        const fullNameField = document.getElementById("fullName");
+        const ageField = document.getElementById("age");
+        const registrationForm = document.getElementById("registrationForm");
+        const registrationStatus = document.getElementById("registrationStatus");
+
+        function askForName() {
+            const enteredName = window.prompt("Введіть своє ім'я", "Генадій");
+            return enteredName === null ? "Генадій" : enteredName.trim();
+        }
+
+        function updateGreeting(name, fullName = name) {
+            greeting.textContent = `Привіт, ${name}! Введіть своє ім'я з прізвищем та свій вік?`;
+            fullNameField.value = fullName;
+        }
+
+        updateGreeting(askForName());
+
+        registrationForm.addEventListener("submit", (event) => {
+            registrationStatus.textContent = "";
+            if (ageField.value.trim() === "") {
+                event.preventDefault();
+                window.alert("Поле з віком повинне бути заповнене");
+                ageField.focus();
+                return;
+            }
+
+            if (fullNameField.value.trim() === "") {
+                event.preventDefault();
+                window.alert("Поле з ім'ям повинне бути заповнене");
+
+                const firstName = window.prompt("Введіть Ваше ім'я", "");
+                if (firstName === null || firstName.trim() === "") {
+                    fullNameField.focus();
+                    return;
+                }
+
+                const lastName = window.prompt("Введіть Ваше прізвище", "");
+                if (lastName === null || lastName.trim() === "") {
+                    fullNameField.focus();
+                    return;
+                }
+
+                updateGreeting(firstName.trim(), `${firstName.trim()} ${lastName.trim()}`);
+            }
+
+            if (!ageField.validity.valid) {
+                event.preventDefault();
+                window.alert("Вік повинен бути додатним цілим числом");
+                ageField.focus();
+                return;
+            }
+
+            event.preventDefault();
+            registrationStatus.textContent = "Дані форми заповнено.";
+        });
+    </script>
+</body>
+
+</html>
